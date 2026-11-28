@@ -69,6 +69,10 @@ public class User {
         return enabled;
     }
 
+    void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }

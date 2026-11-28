@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои файлы</title>
+</head>
+<body>
+<nav aria-label="Разделы"><a th:href="@{/}">Главная</a> · <a th:href="@{/shared}">Доступные мне</a></nav>
+<h1>Мои файлы</h1>
+<p th:if="${message}" th:text="${message}" role="status"></p>
+<p th:if="${error}" th:text="${error}" role="alert"></p>
+
+<form th:action="@{/files}" method="post" enctype="multipart/form-data">
+  <label for="file">Файл до 10 МБ</label>
+  <input type="file" id="file" name="file" required>
+  <button type="submit">Загрузить</button>
+</form>
+
+<p th:if="${files.isEmpty()}">У вас пока нет файлов.</p>
+<table th:unless="${files.isEmpty()}">
+  <thead>
+    <tr><th scope="col">Имя</th><th scope="col">Размер, байт</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
+  </thead>
+  <tbody>
+    <tr th:each="file : ${files}">
+      <td th:text="${file.originalName}"></td>
+      <td th:text="${file.sizeBytes}"></td>
+      <td th:text="${#temporals.format(file.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
+      <td>
+        <a th:href="@{/files/{id}/download(id=${file.id})}">Скачать</a>
+        <a th:href="@{/files/{id}/links(id=${file.id})}">Ссылки</a>
+        <form th:action="@{/files/{id}/delete(id=${file.id})}" method="post">
+          <button type="submit">Удалить</button>
+        </form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

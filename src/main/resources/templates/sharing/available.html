@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доступные мне</title>
+</head>
+<body>
+<nav aria-label="Разделы"><a th:href="@{/}">Главная</a> · <a th:href="@{/files}">Мои файлы</a></nav>
+<h1>Доступные мне</h1>
+<p th:if="${sharedFiles.isEmpty()}">У вас пока нет файлов, доступных по персональным ссылкам.</p>
+<table th:unless="${sharedFiles.isEmpty()}">
+  <thead>
+    <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер, байт</th><th scope="col">Действует до (UTC)</th><th scope="col">Действия</th></tr>
+  </thead>
+  <tbody>
+    <tr th:each="share : ${sharedFiles}">
+      <td th:text="${share.file.originalName}"></td>
+      <td th:text="${share.file.owner}"></td>
+      <td th:text="${share.file.sizeBytes}"></td>
+      <td th:text="${share.expiresAt == null ? 'Бессрочно' : #temporals.format(share.expiresAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
+      <td><a th:href="@{/download/{token}(token=${share.token})}">Скачать</a></td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

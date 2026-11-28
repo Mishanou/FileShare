@@ -2,11 +2,18 @@ package ru.novokshon.FileShare.users;
 
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService implements UserDetailsService {
@@ -20,6 +27,35 @@ public class UserService implements UserDetailsService {
 
     public void register(String username, String password) {
         createUser(username.trim(), password, Role.USER);
+    }
+
+    public boolean isEnabled(String username) {
+        return users.existsByUsernameAndEnabledTrue(username);
+    }
+
+    public Optional<User> findByUsername(String username) {
+        return isValidUsername(username) ? users.findByUsername(username) : Optional.empty();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Account> listAccounts() {
+        return users.findAllByOrderByUsernameAsc().stream()
+                .map(user -> new Account(user.getId(), user.getUsername(), user.getRole(), user.isEnabled(), user.getCreatedAt()))
+                .toList();
+    }
+
+    @Transactional
+    public void setEnabled(long id, boolean enabled, String actor) {
+        List<User> locked = users.lockForStatusChange(id, actor);
+        User admin = locked.stream()
+                .filter(user -> user.getUsername().equals(actor) && user.isEnabled() && user.getRole() == Role.ADMIN)
+                .findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN));
+        if (!enabled && admin.getId() == id) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Нельзя заблокировать свою учётную запись.");
+        }
+        User account = locked.stream().filter(user -> user.getId() == id).findFirst()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        account.setEnabled(enabled);
     }
 
     public void createAdminIfMissing(String username, String password) {
@@ -39,10 +75,7 @@ public class UserService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) {
-        if (!isValidUsername(username)) {
-            throw new UsernameNotFoundException("User not found");
-        }
-        User user = users.findByUsername(username)
+        User user = findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
         return org.springframework.security.core.userdetails.User.withUsername(user.getUsername())
@@ -82,6 +115,9 @@ public class UserService implements UserDetailsService {
     private boolean isValidUsername(String username) {
         return !username.isBlank() && username.length() <= User.USERNAME_MAX_LENGTH
                 && username.codePoints().noneMatch(Character::isISOControl);
+    }
+
+    public record Account(long id, String username, Role role, boolean enabled, Instant createdAt) {
     }
 
     public static class RegistrationException extends RuntimeException {

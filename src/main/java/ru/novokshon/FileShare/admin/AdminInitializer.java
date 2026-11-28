@@ -1,13 +1,12 @@
-package ru.novokshon.FileShare.config;
+package ru.novokshon.FileShare.admin;
 
+import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 import ru.novokshon.FileShare.users.UserService;
 
 @Component
-public class AdminInitializer implements ApplicationRunner {
+public class AdminInitializer implements SmartInitializingSingleton {
     private final UserService users;
     private final String username;
     private final String password;
@@ -21,7 +20,7 @@ public class AdminInitializer implements ApplicationRunner {
     }
 
     @Override
-    public void run(ApplicationArguments args) {
+    public void afterSingletonsInstantiated() {
         if (username.isEmpty() && password.isEmpty()) {
             return;
         }

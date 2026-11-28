@@ -11,6 +11,7 @@
 <p th:if="${param.registered}" role="status">Регистрация завершена. Теперь можно войти.</p>
 <p th:if="${param.error}" role="alert">Не удалось войти. Проверьте логин и пароль.</p>
 <p th:if="${param.logout}" role="status">Вы вышли из аккаунта.</p>
+<p th:if="${param.blocked}" role="alert">Ваша учётная запись заблокирована.</p>
 
 <form th:action="@{/login}" method="post">
   <p>

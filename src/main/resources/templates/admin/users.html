@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пользователи · FileShare</title>
+</head>
+<body>
+<nav aria-label="Разделы"><a th:href="@{/}">Главная</a> · <a th:href="@{/admin/files}">Все файлы</a></nav>
+<h1>Пользователи</h1>
+<p th:if="${message}" th:text="${message}" role="status"></p>
+<table>
+  <thead>
+    <tr><th scope="col">Логин</th><th scope="col">Роль</th><th scope="col">Создан (UTC)</th><th scope="col">Статус</th><th scope="col">Действия</th></tr>
+  </thead>
+  <tbody>
+    <tr th:each="account : ${accounts}">
+      <td th:text="${account.username}"></td>
+      <td th:text="${account.role}"></td>
+      <td th:text="${#temporals.format(account.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
+      <td th:text="${account.enabled ? 'Активна' : 'Заблокирована'}"></td>
+      <td>
+        <form th:if="${account.username != currentUsername}" th:action="@{/admin/users/{id}/status(id=${account.id})}" method="post">
+          <input type="hidden" name="enabled" th:value="${!account.enabled}">
+          <button type="submit" th:text="${account.enabled ? 'Заблокировать' : 'Разблокировать'}"></button>
+        </form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

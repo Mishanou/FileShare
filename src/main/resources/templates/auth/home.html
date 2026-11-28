@@ -8,6 +8,13 @@
 <body>
 <h1>FileShare</h1>
 <p>Вы вошли как <strong th:text="${username}"></strong>.</p>
+<nav aria-label="Разделы">
+  <ul>
+    <li><a th:href="@{/files}">Мои файлы</a></li>
+    <li><a th:href="@{/shared}">Доступные мне</a></li>
+    <li th:if="${admin}"><a th:href="@{/admin}">Администрирование</a></li>
+  </ul>
+</nav>
 <form th:action="@{/logout}" method="post">
   <button type="submit">Выйти</button>
 </form>
