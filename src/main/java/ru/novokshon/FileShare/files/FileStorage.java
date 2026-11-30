@@ -16,8 +16,10 @@ import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.UUID;
 
+/** Хранит содержимое файлов под именами UUID и откладывает окончательное удаление до фиксации транзакции с метаданными. */
 @Component
 class FileStorage {
+    /** Журнал ошибок при очистке файлового хранилища. */
     private static final Logger log = LoggerFactory.getLogger(FileStorage.class);
 
     private final Path directory;

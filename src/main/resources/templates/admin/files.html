@@ -10,13 +10,13 @@
   <div class="panel table-responsive" th:unless="${files.isEmpty()}">
     <table class="table table-hover align-middle mb-0">
       <thead>
-        <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер, байт</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
+        <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
       </thead>
       <tbody>
         <tr th:each="file : ${files}">
           <td class="fw-semibold" th:text="${file.originalName}"></td>
           <td th:text="${file.owner}"></td>
-          <td th:text="${file.sizeBytes}"></td>
+          <td class="text-nowrap" th:text="${file.formattedSize()}"></td>
           <td class="text-nowrap" th:text="${#temporals.format(file.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
           <td>
             <form th:action="@{/admin/files/{id}/delete(id=${file.id})}" method="post">

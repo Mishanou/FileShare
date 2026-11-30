@@ -18,10 +18,13 @@
           <td class="text-nowrap" th:text="${#temporals.format(account.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
           <td><span class="badge" th:classappend="${account.enabled} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${account.enabled ? 'Активна' : 'Заблокирована'}"></span></td>
           <td>
-            <form th:if="${account.username != currentUsername}" th:action="@{/admin/users/{id}/status(id=${account.id})}" method="post">
-              <input type="hidden" name="enabled" th:value="${!account.enabled}">
-              <button class="btn btn-sm" th:classappend="${account.enabled} ? 'btn-outline-danger' : 'btn-outline-primary'" type="submit" th:text="${account.enabled ? 'Заблокировать' : 'Разблокировать'}"></button>
-            </form>
+            <div class="d-flex flex-wrap gap-2" th:if="${account.username != currentUsername}">
+              <form th:action="@{/admin/users/{id}/status(id=${account.id})}" method="post">
+                <input type="hidden" name="enabled" th:value="${!account.enabled}">
+                <button class="btn btn-sm" th:classappend="${account.enabled} ? 'btn-outline-danger' : 'btn-outline-primary'" type="submit" th:text="${account.enabled ? 'Заблокировать' : 'Разблокировать'}"></button>
+              </form>
+              <a class="btn btn-sm btn-outline-danger" th:href="@{/admin/users/{id}/delete(id=${account.id})}">Удалить</a>
+            </div>
           </td>
         </tr>
       </tbody>

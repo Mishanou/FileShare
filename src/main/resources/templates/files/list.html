@@ -3,23 +3,24 @@
 <main>
   <h1 class="page-title mb-4">Мои файлы</h1>
   <form class="panel p-3 p-sm-4 mb-4" th:action="@{/files}" method="post" enctype="multipart/form-data">
-    <label class="form-label fw-semibold" for="file">Файл до 10 МБ</label>
+    <label class="form-label fw-semibold" for="file">Файл</label>
     <div class="d-flex flex-column flex-sm-row gap-2">
-      <input class="form-control" type="file" id="file" name="file" required>
+      <input class="form-control" type="file" id="file" name="file" aria-describedby="upload-limit" required>
       <button class="btn btn-primary" type="submit">Загрузить</button>
     </div>
+    <p class="form-text mb-0" id="upload-limit" th:text="${uploadLimit}"></p>
   </form>
 
   <p class="panel p-4 text-body-secondary mb-0" th:if="${files.isEmpty()}">У вас пока нет файлов.</p>
   <div class="panel table-responsive" th:unless="${files.isEmpty()}">
     <table class="table table-hover align-middle mb-0">
       <thead>
-        <tr><th scope="col">Имя</th><th scope="col">Размер, байт</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
+        <tr><th scope="col">Имя</th><th scope="col">Размер</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
       </thead>
       <tbody>
         <tr th:each="file : ${files}">
           <td class="fw-semibold" th:text="${file.originalName}"></td>
-          <td th:text="${file.sizeBytes}"></td>
+          <td class="text-nowrap" th:text="${file.formattedSize()}"></td>
           <td class="text-nowrap" th:text="${#temporals.format(file.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
           <td>
             <div class="d-flex gap-2">

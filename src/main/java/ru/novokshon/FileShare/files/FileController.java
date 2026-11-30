@@ -16,18 +16,22 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 import java.util.UUID;
 
+/** Обрабатывает просмотр списка файлов пользователя, загрузку, скачивание и удаление. */
 @Controller
 @RequestMapping("/files")
 class FileController {
     private final FileService files;
+    private final FileUploadLimit limit;
 
-    FileController(FileService files) {
+    FileController(FileService files, FileUploadLimit limit) {
         this.files = files;
+        this.limit = limit;
     }
 
     @GetMapping
     String list(Principal principal, Model model) {
         model.addAttribute("files", files.listOwned(principal.getName()));
+        model.addAttribute("uploadLimit", limit.description());
         return "files/list";
     }
 

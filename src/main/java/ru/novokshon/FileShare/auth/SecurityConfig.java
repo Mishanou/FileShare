@@ -8,6 +8,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CsrfFilter;
 import ru.novokshon.FileShare.users.UserService;
 
+/** Настраивает форму входа, выход из системы и требования к ролям для веб-маршрутов. */
 @Configuration(proxyBeanMethods = false)
 public class SecurityConfig {
     @Bean

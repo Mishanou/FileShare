@@ -6,13 +6,13 @@
   <div class="panel table-responsive" th:unless="${sharedFiles.isEmpty()}">
     <table class="table table-hover align-middle mb-0">
       <thead>
-        <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер, байт</th><th scope="col">Действует до (UTC)</th><th scope="col">Действия</th></tr>
+        <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер</th><th scope="col">Действует до (UTC)</th><th scope="col">Действия</th></tr>
       </thead>
       <tbody>
         <tr th:each="share : ${sharedFiles}">
           <td class="fw-semibold" th:text="${share.file.originalName}"></td>
           <td th:text="${share.file.owner}"></td>
-          <td th:text="${share.file.sizeBytes}"></td>
+          <td class="text-nowrap" th:text="${share.file.formattedSize()}"></td>
           <td class="text-nowrap" th:text="${share.expiresAt == null ? 'Бессрочно' : #temporals.format(share.expiresAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
           <td><a class="btn btn-sm btn-outline-primary" th:href="@{/download/{token}(token=${share.token})}">Скачать</a></td>
         </tr>

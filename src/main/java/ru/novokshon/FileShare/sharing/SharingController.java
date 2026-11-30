@@ -18,6 +18,7 @@ import ru.novokshon.FileShare.auth.NavigationModel;
 import java.security.Principal;
 import java.util.UUID;
 
+/** Обслуживает управление ссылками, список доступных получателю файлов и скачивание по токену. */
 @Controller
 class SharingController {
     private final ShareService sharing;

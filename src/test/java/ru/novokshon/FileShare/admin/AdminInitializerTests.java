@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
+/** Проверяет создание администратора и запуск с уже инициализированной базой. */
 class AdminInitializerTests {
     private final UserService users = mock(UserService.class);
 
@@ -24,6 +25,14 @@ class AdminInitializerTests {
     void reusesTheExistingAdministratorWithoutCredentials() {
         when(users.hasAdministrator()).thenReturn(true);
         new AdminInitializer(users, "", "").afterSingletonsInstantiated();
+        verify(users).hasAdministrator();
+        verifyNoMoreInteractions(users);
+    }
+
+    @Test
+    void doesNotRecreateTheConfiguredAccountWhenAnotherAdministratorExists() {
+        when(users.hasAdministrator()).thenReturn(true);
+        new AdminInitializer(users, "removed-admin", "test-only-password").afterSingletonsInstantiated();
         verify(users).hasAdministrator();
         verifyNoMoreInteractions(users);
     }

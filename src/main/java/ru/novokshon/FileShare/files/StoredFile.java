@@ -15,6 +15,7 @@ import ru.novokshon.FileShare.users.User;
 import java.time.Instant;
 import java.util.UUID;
 
+/** Метаданные файла, который хранится на диске под своим UUID. */
 @Entity
 @Table(name = "stored_files", indexes = @Index(name = "ix_stored_files_owner", columnList = "owner_id"))
 public class StoredFile {
@@ -35,6 +36,7 @@ public class StoredFile {
     @JoinColumn(name = "owner_id", nullable = false, updatable = false)
     private User owner;
 
+    /** Создаёт пустую сущность для JPA. */
     protected StoredFile() {
     }
 
@@ -45,22 +47,27 @@ public class StoredFile {
         this.createdAt = Instant.now();
     }
 
+    /** {@return UUID файла, который также служит его именем на диске} */
     public UUID getId() {
         return id;
     }
 
+    /** {@return имя файла, отображаемое пользователю} */
     public String getOriginalName() {
         return originalName;
     }
 
+    /** {@return размер файла в байтах} */
     public long getSizeBytes() {
         return sizeBytes;
     }
 
+    /** {@return время загрузки файла} */
     public Instant getCreatedAt() {
         return createdAt;
     }
 
+    /** {@return учётную запись пользователя, который загрузил файл} */
     public User getOwner() {
         return owner;
     }

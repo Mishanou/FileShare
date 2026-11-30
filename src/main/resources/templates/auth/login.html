@@ -4,7 +4,8 @@
   <h1 class="page-title mb-4">Вход</h1>
   <p th:if="${param.error}" class="alert alert-danger" role="alert">Не удалось войти. Проверьте логин и пароль.</p>
   <p th:if="${param.logout}" class="alert alert-success" role="status">Вы вышли из аккаунта.</p>
-  <p th:if="${param.blocked}" class="alert alert-danger" role="alert">Ваша учётная запись заблокирована.</p>
+  <p th:if="${param.blocked}" class="alert alert-danger" role="alert">Ваша учётная запись заблокирована или удалена.</p>
+  <p th:if="${param.deleted}" class="alert alert-success" role="status">Ваша учётная запись удалена.</p>
 
   <form th:action="@{/login}" method="post">
     <div class="mb-3">

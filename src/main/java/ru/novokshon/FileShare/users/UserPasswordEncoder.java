@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 
+/** Учитывает ограничение BCrypt на длину пароля в байтах UTF-8. */
 @Component
 class UserPasswordEncoder extends BCryptPasswordEncoder {
     static boolean isWithinLengthLimit(String password) {

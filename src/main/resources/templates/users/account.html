@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Аккаунт', 'account', ~{::main})}">
+<main class="panel p-4 p-sm-5">
+  <h1 class="page-title">Аккаунт</h1>
+  <p class="text-body-secondary" th:text="${viewer.username}"></p>
+
+  <h2 class="h5 mt-4">Удаление учётной записи</h2>
+  <p id="delete-description">Учётная запись, загруженные файлы и связанные ссылки будут удалены без возможности восстановления.</p>
+  <form th:action="@{/account/delete}" method="post">
+    <div class="mb-3 col-sm-8 col-md-5">
+      <label class="form-label" for="password">Текущий пароль</label>
+      <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="delete-description" required>
+    </div>
+    <button class="btn btn-danger" type="submit">Удалить мою учётную запись</button>
+  </form>
+</main>
+</html>

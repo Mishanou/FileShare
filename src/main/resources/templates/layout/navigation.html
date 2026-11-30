@@ -4,6 +4,7 @@
     <div class="d-flex flex-wrap align-items-center gap-2" th:if="${viewer != null}">
       <a class="site-link" th:classappend="${active == 'files'} ? 'is-active'" th:attr="aria-current=${active == 'files'} ? 'page' : null" th:href="@{/files}">Мои файлы</a>
       <a class="site-link" th:classappend="${active == 'shared'} ? 'is-active'" th:attr="aria-current=${active == 'shared'} ? 'page' : null" th:href="@{/shared}">Доступные мне</a>
+      <a class="site-link" th:classappend="${active == 'account'} ? 'is-active'" th:attr="aria-current=${active == 'account'} ? 'page' : null" th:href="@{/account}">Аккаунт</a>
       <a th:if="${viewer.admin}" class="site-link" th:classappend="${active == 'admin'} ? 'is-active'" th:attr="aria-current=${active == 'admin'} ? 'page' : null" th:href="@{/admin}">Панель администратора</a>
     </div>
     <form th:if="${viewer != null}" class="d-flex align-items-center gap-3 m-0" th:action="@{/logout}" method="post">

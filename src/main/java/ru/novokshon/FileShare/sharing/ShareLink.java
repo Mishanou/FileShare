@@ -18,6 +18,7 @@ import ru.novokshon.FileShare.users.User;
 import java.time.Instant;
 import java.util.UUID;
 
+/** Отзываемый токен для скачивания. Для ссылки можно указать получателя и срок действия. */
 @Entity
 @Table(name = "share_links", indexes = {
         @Index(name = "ix_share_links_file", columnList = "file_id"),
@@ -49,6 +50,7 @@ public class ShareLink {
     @Column(nullable = false)
     private long downloadCount;
 
+    /** Создаёт пустую сущность для JPA. */
     protected ShareLink() {
     }
 
