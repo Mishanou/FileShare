@@ -1,40 +1,19 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Регистрация</title>
-</head>
-<body>
-
-<h1>Регистрация</h1>
-
-<p th:if="${error}" th:text="${error}" role="alert" style="color: red;"></p>
-
-<form th:action="@{/register}" method="post">
-
-  <div>
-    <label for="username">Имя пользователя:</label>
-    <input type="text" id="username" name="username" th:value="${username}" autocomplete="username" maxlength="100" required>
-  </div>
-
-  <br>
-
-  <div>
-    <label for="password">Пароль:</label>
-    <input type="password" id="password" name="password" autocomplete="new-password" minlength="6" maxlength="72" required>
-  </div>
-
-  <br>
-
-  <button type="submit">Зарегистрироваться</button>
-
-</form>
-
-<p>
-  Уже есть аккаунт?
-  <a th:href="@{/login}">Войти</a>
-</p>
-
-</body>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Регистрация', 'register', ~{::main})}">
+<main class="panel auth-panel p-4 p-sm-5">
+  <h1 class="page-title mb-4">Регистрация</h1>
+  <form th:action="@{/register}" method="post">
+    <div class="mb-3">
+      <label class="form-label" for="username">Имя пользователя</label>
+      <input class="form-control" type="text" id="username" name="username" th:value="${username}" autocomplete="username" maxlength="100" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="password">Пароль</label>
+      <input class="form-control" type="password" id="password" name="password" autocomplete="new-password" minlength="6" maxlength="72" aria-describedby="password-help" required>
+      <div class="form-text" id="password-help">Минимум 6 символов.</div>
+    </div>
+    <button class="btn btn-primary w-100" type="submit">Зарегистрироваться</button>
+  </form>
+  <p class="mb-0 mt-3">Уже есть аккаунт? <a th:href="@{/login}">Войти</a></p>
+</main>
 </html>

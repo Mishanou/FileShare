@@ -22,11 +22,18 @@ public class AdminInitializer implements SmartInitializingSingleton {
     @Override
     public void afterSingletonsInstantiated() {
         if (username.isEmpty() && password.isEmpty()) {
-            return;
+            if (users.hasAdministrator()) {
+                return;
+            }
+            throw new IllegalStateException("Для первого запуска задайте FILESHARE_ADMIN_USERNAME и FILESHARE_ADMIN_PASSWORD в .env.");
         }
         if (username.isBlank() || password.isBlank()) {
-            throw new IllegalStateException("Set both FILESHARE_ADMIN_USERNAME and FILESHARE_ADMIN_PASSWORD");
+            throw new IllegalStateException("Укажите оба параметра администратора: FILESHARE_ADMIN_USERNAME и FILESHARE_ADMIN_PASSWORD.");
         }
-        users.createAdminIfMissing(username, password);
+        try {
+            users.createAdminIfMissing(username, password);
+        } catch (UserService.RegistrationException exception) {
+            throw new IllegalStateException("Настройки администратора в .env: " + exception.getMessage(), exception);
+        }
     }
 }

@@ -23,7 +23,7 @@ class FileStorage {
     private final Path directory;
     private final Path pendingDeletions;
 
-    FileStorage(@Value("${fileshare.storage.directory}") String directory) throws IOException {
+    FileStorage(@Value("${app.storage.path}") String directory) throws IOException {
         this.directory = Path.of(directory).toAbsolutePath().normalize();
         this.pendingDeletions = Files.createDirectories(this.directory.resolve(".deleting"));
     }

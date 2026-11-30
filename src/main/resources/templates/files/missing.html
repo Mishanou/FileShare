@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Файл не найден', 'files', ~{::main})}">
+<main class="panel p-4 p-sm-5">
+  <h1 class="page-title">Файл не найден</h1>
+  <p class="text-body-secondary">Файл удалён или отсутствует в хранилище. Обновите список файлов или обратитесь к владельцу.</p>
+  <a class="btn btn-primary" th:href="@{/files}">К моим файлам</a>
+</main>
+</html>

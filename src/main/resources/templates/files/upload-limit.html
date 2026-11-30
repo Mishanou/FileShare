@@ -1,13 +1,8 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Файл слишком большой</title>
-</head>
-<body>
-<h1>Файл слишком большой</h1>
-<p>Максимальный размер файла — 10 МБ.</p>
-<p><a th:href="@{/files}">Вернуться к моим файлам</a></p>
-</body>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Файл слишком большой', 'files', ~{::main})}">
+<main class="panel p-4 p-sm-5">
+  <h1 class="page-title">Файл слишком большой</h1>
+  <p class="text-body-secondary">Максимальный размер файла — 10 МБ.</p>
+  <a class="btn btn-primary" th:href="@{/files}">К моим файлам</a>
+</main>
 </html>

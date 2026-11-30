@@ -16,6 +16,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 
+/** Creates and revokes download links, and serializes download counts with file deletion. */
 @Service
 class ShareService {
     private final ShareLinkRepository links;
@@ -26,6 +27,10 @@ class ShareService {
         this.links = links;
         this.files = files;
         this.users = users;
+    }
+
+    public List<String> listRecipients() {
+        return users.listEnabledUsernames();
     }
 
     @Transactional
@@ -43,8 +48,8 @@ class ShareService {
     public void create(UUID fileId, String owner, String recipientName, String validForHours) {
         StoredFile file = files.requireOwned(fileId, owner);
         String login = recipientName.trim();
-        User recipient = login.isEmpty() ? null : users.findByUsername(login)
-                .orElseThrow(() -> new IllegalArgumentException("Пользователь с таким логином не найден."));
+        User recipient = login.isEmpty() ? null : users.findByUsername(login).filter(User::isEnabled)
+                .orElseThrow(() -> new IllegalArgumentException("Получатель недоступен. Выберите другого пользователя."));
         Instant now = Instant.now();
         links.save(new ShareLink(file, recipient, expiration(now, validForHours.trim()), now));
     }
@@ -67,13 +72,17 @@ class ShareService {
     @Transactional
     public FileDownload download(UUID token, String username, boolean includeContent) {
         UUID fileId = links.findFileIdByToken(token)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        // Lock the file before reading the link so revocation, deletion and download use the same order.
+                .orElseThrow(LinkUnavailableException::invalid);
         StoredFile file = files.lockFile(fileId);
-        ShareLink link = links.findById(token).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        if (link.isRevoked() || link.isExpired(Instant.now())
-                || (link.getRecipient() != null && !link.getRecipient().getUsername().equals(username))) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        ShareLink link = links.findById(token).orElseThrow(LinkUnavailableException::invalid);
+        if (link.getRecipient() != null && !link.getRecipient().getUsername().equals(username)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        if (link.isRevoked()) {
+            throw new LinkUnavailableException(HttpStatus.GONE, "Владелец отозвал эту ссылку.");
+        }
+        if (link.isExpired(Instant.now())) {
+            throw new LinkUnavailableException(HttpStatus.GONE, "Срок действия ссылки истёк.");
         }
 
         FileDownload download = files.open(file, includeContent);

@@ -25,12 +25,22 @@ public class UserService implements UserDetailsService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public void register(String username, String password) {
-        createUser(username.trim(), password, Role.USER);
+    public String register(String username, String password) {
+        String login = username.trim();
+        createUser(login, password, Role.USER);
+        return login;
     }
 
     public boolean isEnabled(String username) {
         return users.existsByUsernameAndEnabledTrue(username);
+    }
+
+    public boolean hasAdministrator() {
+        return users.existsByRole(Role.ADMIN);
+    }
+
+    public List<String> listEnabledUsernames() {
+        return users.findEnabledUsernames();
     }
 
     public Optional<User> findByUsername(String username) {

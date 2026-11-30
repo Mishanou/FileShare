@@ -5,12 +5,15 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import ru.novokshon.FileShare.auth.NavigationModel;
 
 import java.security.Principal;
 import java.util.UUID;
@@ -26,6 +29,7 @@ class SharingController {
     @GetMapping("/files/{fileId}/links")
     String links(@PathVariable UUID fileId, Principal principal, Model model) {
         model.addAttribute("fileLinks", sharing.listOwned(fileId, principal.getName()));
+        model.addAttribute("recipients", sharing.listRecipients());
         model.addAttribute("downloadBase", ServletUriComponentsBuilder.fromCurrentContextPath()
                 .path("/download/").build().toUriString());
         return "sharing/links";
@@ -61,7 +65,22 @@ class SharingController {
     }
 
     @GetMapping("/download/{token}")
-    ResponseEntity<Resource> download(@PathVariable UUID token, Principal principal, HttpServletRequest request) {
-        return sharing.download(token, principal.getName(), request.getMethod().equals("GET")).response();
+    ResponseEntity<Resource> download(@PathVariable String token, Principal principal, HttpServletRequest request) {
+        UUID id;
+        try {
+            id = UUID.fromString(token);
+        } catch (IllegalArgumentException exception) {
+            throw LinkUnavailableException.invalid();
+        }
+        return sharing.download(id, principal.getName(), request.getMethod().equals("GET")).response();
+    }
+
+    @ExceptionHandler(LinkUnavailableException.class)
+    ModelAndView unavailableLink(LinkUnavailableException exception, HttpServletRequest request) {
+        ModelAndView view = new ModelAndView("sharing/unavailable");
+        view.setStatus(exception.getStatusCode());
+        view.addObject("explanation", exception.getReason());
+        view.addObject("viewer", NavigationModel.forRequest(request));
+        return view;
     }
 }

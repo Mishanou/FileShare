@@ -84,14 +84,14 @@ public class FileService {
     public StoredFile requireOwned(UUID id, String username) {
         StoredFile file = lockFile(id);
         if (!file.getOwner().getUsername().equals(username)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
         return file;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
     public StoredFile lockFile(UUID id) {
-        return files.findForUpdate(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return files.findForUpdate(id).orElseThrow(FileMissingException::new);
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -116,7 +116,7 @@ public class FileService {
             });
             return new FileDownload(file.getOriginalName(), file.getSizeBytes(), new InputStreamResource(stream));
         } catch (NoSuchFileException exception) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Файл отсутствует в хранилище.", exception);
+            throw new FileMissingException(exception);
         } catch (IOException exception) {
             throw new UncheckedIOException("Could not read file " + file.getId(), exception);
         }
@@ -159,6 +159,16 @@ public class FileService {
         public static FileInfo from(StoredFile file) {
             return new FileInfo(file.getId(), file.getOriginalName(), file.getSizeBytes(), file.getCreatedAt(),
                     file.getOwner().getUsername());
+        }
+    }
+
+    static final class FileMissingException extends ResponseStatusException {
+        FileMissingException() {
+            this(null);
+        }
+
+        FileMissingException(Throwable cause) {
+            super(HttpStatus.NOT_FOUND, "Файл не найден.", cause);
         }
     }
 }

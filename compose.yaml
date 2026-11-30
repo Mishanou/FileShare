@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: fileshare
+      POSTGRES_USER: ${FILESHARE_DB_USERNAME:-fileshare}
+      POSTGRES_PASSWORD: ${FILESHARE_DB_PASSWORD:?Set FILESHARE_DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FILESHARE_DB_URL: jdbc:postgresql://db:5432/fileshare
+      FILESHARE_DB_USERNAME: ${FILESHARE_DB_USERNAME:-fileshare}
+      FILESHARE_DB_PASSWORD: ${FILESHARE_DB_PASSWORD:?Set FILESHARE_DB_PASSWORD in .env}
+      FILESHARE_ADMIN_USERNAME: ${FILESHARE_ADMIN_USERNAME:-}
+      FILESHARE_ADMIN_PASSWORD: ${FILESHARE_ADMIN_PASSWORD:-}
+      APP_STORAGE_PATH: /app/uploads
+    ports:
+      - "127.0.0.1:${FILESHARE_HTTP_PORT:-8080}:8080"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  postgres_data:
+  uploads:

@@ -1,0 +1,18 @@
+<nav class="site-nav navbar navbar-dark" aria-label="Основная навигация" th:fragment="bar(active)">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+    <a class="navbar-brand fw-semibold" th:href="${viewer != null} ? @{/} : @{/login}">FileShare</a>
+    <div class="d-flex flex-wrap align-items-center gap-2" th:if="${viewer != null}">
+      <a class="site-link" th:classappend="${active == 'files'} ? 'is-active'" th:attr="aria-current=${active == 'files'} ? 'page' : null" th:href="@{/files}">Мои файлы</a>
+      <a class="site-link" th:classappend="${active == 'shared'} ? 'is-active'" th:attr="aria-current=${active == 'shared'} ? 'page' : null" th:href="@{/shared}">Доступные мне</a>
+      <a th:if="${viewer.admin}" class="site-link" th:classappend="${active == 'admin'} ? 'is-active'" th:attr="aria-current=${active == 'admin'} ? 'page' : null" th:href="@{/admin}">Панель администратора</a>
+    </div>
+    <form th:if="${viewer != null}" class="d-flex align-items-center gap-3 m-0" th:action="@{/logout}" method="post">
+      <span class="nav-account" th:text="${viewer.username}"></span>
+      <button class="btn btn-sm btn-outline-light" type="submit">Выйти</button>
+    </form>
+    <div class="d-flex gap-2" th:unless="${viewer != null}">
+      <a class="site-link" th:classappend="${active == 'login'} ? 'is-active'" th:href="@{/login}">Войти</a>
+      <a class="site-link" th:classappend="${active == 'register'} ? 'is-active'" th:href="@{/register}">Регистрация</a>
+    </div>
+  </div>
+</nav>

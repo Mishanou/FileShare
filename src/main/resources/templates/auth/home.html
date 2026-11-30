@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FileShare</title>
-</head>
-<body>
-<h1>FileShare</h1>
-<p>Вы вошли как <strong th:text="${username}"></strong>.</p>
-<nav aria-label="Разделы">
-  <ul>
-    <li><a th:href="@{/files}">Мои файлы</a></li>
-    <li><a th:href="@{/shared}">Доступные мне</a></li>
-    <li th:if="${admin}"><a th:href="@{/admin}">Администрирование</a></li>
-  </ul>
-</nav>
-<form th:action="@{/logout}" method="post">
-  <button type="submit">Выйти</button>
-</form>
-</body>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Главная', 'home', ~{::main})}">
+<main>
+  <h1 class="page-title mb-4">Главная</h1>
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <section class="panel p-4 h-100">
+        <h2 class="h5">Мои файлы</h2>
+        <p class="text-body-secondary">Загружайте файлы и делитесь ими по ссылке.</p>
+        <a class="btn btn-primary" th:href="@{/files}">Открыть мои файлы</a>
+      </section>
+    </div>
+    <div class="col-12 col-md-6">
+      <section class="panel p-4 h-100">
+        <h2 class="h5">Доступные мне</h2>
+        <p class="text-body-secondary">Файлы, которыми с вами поделились по персональной ссылке.</p>
+        <a class="btn btn-outline-secondary" th:href="@{/shared}">Открыть доступные файлы</a>
+      </section>
+    </div>
+  </div>
+</main>
 </html>

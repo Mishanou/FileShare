@@ -1,32 +1,31 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Все файлы · FileShare</title>
-</head>
-<body>
-<nav aria-label="Разделы"><a th:href="@{/}">Главная</a> · <a th:href="@{/admin/users}">Пользователи</a></nav>
-<h1>Все файлы</h1>
-<p th:if="${message}" th:text="${message}" role="status"></p>
-<p th:if="${files.isEmpty()}">Загруженных файлов пока нет.</p>
-<table th:unless="${files.isEmpty()}">
-  <thead>
-    <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер, байт</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
-  </thead>
-  <tbody>
-    <tr th:each="file : ${files}">
-      <td th:text="${file.originalName}"></td>
-      <td th:text="${file.owner}"></td>
-      <td th:text="${file.sizeBytes}"></td>
-      <td th:text="${#temporals.format(file.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
-      <td>
-        <form th:action="@{/admin/files/{id}/delete(id=${file.id})}" method="post">
-          <button type="submit">Удалить</button>
-        </form>
-      </td>
-    </tr>
-  </tbody>
-</table>
-</body>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Все файлы', 'admin', ~{::main})}">
+<main>
+  <h1 class="page-title mb-3">Все файлы</h1>
+  <nav class="nav nav-tabs mb-3" aria-label="Администрирование">
+    <a class="nav-link" th:href="@{/admin/users}">Пользователи</a>
+    <a class="nav-link active" aria-current="page" th:href="@{/admin/files}">Все файлы</a>
+  </nav>
+  <p class="panel p-4 text-body-secondary mb-0" th:if="${files.isEmpty()}">Загруженных файлов пока нет.</p>
+  <div class="panel table-responsive" th:unless="${files.isEmpty()}">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th scope="col">Имя</th><th scope="col">Владелец</th><th scope="col">Размер, байт</th><th scope="col">Загружен (UTC)</th><th scope="col">Действия</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="file : ${files}">
+          <td class="fw-semibold" th:text="${file.originalName}"></td>
+          <td th:text="${file.owner}"></td>
+          <td th:text="${file.sizeBytes}"></td>
+          <td class="text-nowrap" th:text="${#temporals.format(file.createdAt, 'dd.MM.yyyy HH:mm', 'UTC')}"></td>
+          <td>
+            <form th:action="@{/admin/files/{id}/delete(id=${file.id})}" method="post">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Удалить</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
 </html>

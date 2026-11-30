@@ -1,30 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вход</title>
-</head>
-<body>
-<h1>Вход</h1>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: page('Вход', 'login', ~{::main})}">
+<main class="panel auth-panel p-4 p-sm-5">
+  <h1 class="page-title mb-4">Вход</h1>
+  <p th:if="${param.error}" class="alert alert-danger" role="alert">Не удалось войти. Проверьте логин и пароль.</p>
+  <p th:if="${param.logout}" class="alert alert-success" role="status">Вы вышли из аккаунта.</p>
+  <p th:if="${param.blocked}" class="alert alert-danger" role="alert">Ваша учётная запись заблокирована.</p>
 
-<p th:if="${param.registered}" role="status">Регистрация завершена. Теперь можно войти.</p>
-<p th:if="${param.error}" role="alert">Не удалось войти. Проверьте логин и пароль.</p>
-<p th:if="${param.logout}" role="status">Вы вышли из аккаунта.</p>
-<p th:if="${param.blocked}" role="alert">Ваша учётная запись заблокирована.</p>
-
-<form th:action="@{/login}" method="post">
-  <p>
-    <label for="username">Имя пользователя:</label>
-    <input type="text" id="username" name="username" autocomplete="username" required>
-  </p>
-  <p>
-    <label for="password">Пароль:</label>
-    <input type="password" id="password" name="password" autocomplete="current-password" required>
-  </p>
-  <button type="submit">Войти</button>
-</form>
-
-<p><a th:href="@{/register}">Зарегистрироваться</a></p>
-</body>
+  <form th:action="@{/login}" method="post">
+    <div class="mb-3">
+      <label class="form-label" for="username">Имя пользователя</label>
+      <input class="form-control" type="text" id="username" name="username" autocomplete="username" required>
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="password">Пароль</label>
+      <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-primary w-100" type="submit">Войти</button>
+  </form>
+  <p class="mb-0 mt-3"><a th:href="@{/register}">Зарегистрироваться</a></p>
+</main>
 </html>

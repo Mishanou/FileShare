@@ -15,9 +15,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByUsernameAndRole(String username, Role role);
 
+    boolean existsByRole(Role role);
+
     boolean existsByUsernameAndEnabledTrue(String username);
 
     List<User> findAllByOrderByUsernameAsc();
+
+    @Query("select u.username from User u where u.enabled = true order by u.username")
+    List<String> findEnabledUsernames();
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from User u where u.id = :id or u.username = :actor order by u.id")

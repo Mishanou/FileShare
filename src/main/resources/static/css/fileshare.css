@@ -1,0 +1,42 @@
+:root {
+  --bs-body-bg: #f5f6fa;
+  --bs-body-color: #182239;
+  --bs-link-color-rgb: 73, 56, 167;
+  --bs-link-hover-color-rgb: 53, 39, 132;
+}
+
+.site-nav { background: #182239; }
+.site-link {
+  border-radius: .5rem;
+  color: #e0e5f1;
+  padding: .45rem .7rem;
+  text-decoration: none;
+}
+.site-link:hover, .site-link:focus-visible, .site-link.is-active {
+  background: #35405b;
+  color: #fff;
+}
+.nav-account { color: #e0e5f1; overflow-wrap: anywhere; }
+.page-shell { max-width: 75rem; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.page-title { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -.035em; }
+.panel {
+  background: #fff;
+  border: 1px solid #e2e5ef;
+  border-radius: .9rem;
+  box-shadow: 0 .4rem 1.2rem #18223908;
+}
+.auth-panel { max-width: 29rem; margin-inline: auto; }
+.btn-primary {
+  --bs-btn-bg: #5944c1;
+  --bs-btn-border-color: #5944c1;
+  --bs-btn-hover-bg: #4935a3;
+  --bs-btn-hover-border-color: #4935a3;
+  --bs-btn-active-bg: #402e91;
+  --bs-btn-active-border-color: #402e91;
+  --bs-btn-focus-shadow-rgb: 89, 68, 193;
+}
+.table { --bs-table-bg: #fff; }
+.table th { color: #515c72; white-space: nowrap; }
+.table td, .file-name { overflow-wrap: anywhere; }
+.link-field { min-width: 14rem; }
+.form-control, .form-select { background-color: #fff; }
